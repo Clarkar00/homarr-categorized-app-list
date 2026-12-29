@@ -1,5 +1,18 @@
 # Changelog
 
+## Workshop revision 24
+
+- New **Custom categories** option: type the category numbers to show, like `2` or `1,4,7-9`. It overrides the Categories to show dropdown. Blank or unrecognized text uses the dropdown.
+- New **Spread apps across** option for wide widgets: each category's apps sit side by side, as many per row as the width allows. Category titles are left-aligned and long names wrap onto a second line. Off by default.
+- Existing layouts look the same unless you turn these on, and the number of apps the widget can handle with existing options is unchanged.
+- After updating, a tile you already have may show "Error - Check logs" while you're editing the board. Open that tile's settings and save once to clear it. The normal board is not affected.
+
+Suggested by [@PureLoneWolf](https://github.com/PureLoneWolf) on the [Workshop page](https://homarr.dev/workshop/8y1z2nta8mutdx8).
+
+## Workshop revision 23
+
+Workshop listing only; the widget code is the same as revision 22.
+
 ## Workshop revision 22
 
 - Categories now group together regardless of letter case or extra spaces, so `02-Media-01` and `02-MEDIA-02` share one MEDIA group instead of showing the header twice. Order numbers work across the merged group.

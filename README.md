@@ -15,6 +15,10 @@ App links grouped into categories, with Docker or HTTP status dots. Built for Ho
 
 ![Automatic category columns adapting the same widget from two columns at a narrow width to four columns at a wider width](screenshots/automatic-category-columns.png)
 
+### Spread apps across
+
+![A full-width widget with each category's apps side by side, up to 8 per row, and left-aligned category titles](screenshots/spread-apps-across.png)
+
 ### Status examples
 
 ![Categorized app cards demonstrating green, orange, red, and gray status dots](screenshots/status-examples.png)
@@ -59,6 +63,7 @@ The first number controls category order; the text is the category label; the fi
 | Option | Default | What it does |
 | --- | --- | --- |
 | Categories to show | All categories | Select a range, odd categories, or even categories. Use multiple widget instances to split the list into columns. |
+| Custom categories | Empty | Type the category numbers to show, e.g. `2` or `1,4,7-9`. Overrides Categories to show. Commas, spaces and semicolons all work as separators. Blank or unrecognized text uses the dropdown. |
 | HTTP check for apps without a container | On | Uses Homarr's ping URL, or the app link, for apps without a matching container. |
 | Show apps without a category | Off | Adds untagged apps to an Other group. Other ignores the category filter, so enable it in only one instance when splitting columns. |
 | Container name overrides | Empty | Comma-separated `app=container` pairs, e.g. `immich=immich-server`. Matching ignores case, spaces, and punctuation. |
@@ -66,8 +71,15 @@ The first number controls category order; the text is the category label; the fi
 | Category columns | 1 | Manual mode: up to 6 columns. Empty columns are dropped, so you never get more columns than categories. Ignored when Automatic category columns is on. |
 | Save space | Off | Manual mode: with 2+ columns, assigns each category to the column with the lowest estimated height (header plus app count). Category order across columns can change. |
 | Automatic category columns | Off | Fits category columns to the widget's width as you resize it, with up to 6 columns. Keeps categories together and uses browser-balanced flow instead of manual placement. |
+| Spread apps across | Off | Lays out each category's apps side by side, as many per row as the width allows (about 150px each). Category titles are left-aligned and long names wrap. Works best with Category columns at 1 and Automatic category columns off. |
 
 Automatic category columns is opt-in, so existing layouts stay the same. It aims for about 200px per column, but a narrow widget can use a narrower single column. Categories read down each column, then across. This is not masonry; a large category can leave whitespace. Turn Auto off to use manual Category columns and Save space again.
+
+### After updating
+
+When a revision adds an option, a tile you already have may show "Error - Check logs" while the board is in edit mode. The normal board is not affected. Open that tile's settings and save once to clear it. Homarr's edit-mode preview does not fill in defaults for newly added options, so this cannot be fixed in the widget.
+
+An update also replaces any choices you added to Categories to show yourself. Use Custom categories instead.
 
 ## Status dots
 
@@ -134,6 +146,8 @@ GitHub is the source history and feedback channel; Workshop remains the installa
 ## Credits
 
 The category columns and save-space layout in revision 18, the native tile styling and hover hook in revision 19, and the automatic layout in revision 20 came from [@Lefky](https://github.com/Lefky)'s suggestions in [#1](https://github.com/Clarkar00/homarr-categorized-app-list/issues/1).
+
+Custom categories and Spread apps across in revision 24 came from [@PureLoneWolf](https://github.com/PureLoneWolf)'s suggestions on the [Workshop page](https://homarr.dev/workshop/8y1z2nta8mutdx8).
 
 ## Feedback and license
 
