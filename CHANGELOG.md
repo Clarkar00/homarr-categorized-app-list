@@ -1,5 +1,14 @@
 # Changelog
 
+## Workshop revision 25
+
+- New **Apps per row** option for Spread apps across. Auto works like revision 24. Pick 2 to 6 for that many equal cards per row, the same size and spacing as that many category columns, with names kept to one line and the category title at the top left.
+- Apps fill left to right, then the next row.
+- Existing layouts look the same, and the number of apps the widget can handle is unchanged.
+- After updating, a tile you already have may show "Error - Check logs" while you're editing the board. Open that tile's settings and save once to clear it. The normal board is not affected.
+
+Suggested by [@PureLoneWolf](https://github.com/PureLoneWolf) on the [Workshop page](https://homarr.dev/workshop/8y1z2nta8mutdx8).
+
 ## Workshop revision 24
 
 - New **Custom categories** option: type the category numbers to show, like `2` or `1,4,7-9`. It overrides the Categories to show dropdown. Blank or unrecognized text uses the dropdown.

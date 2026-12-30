@@ -72,6 +72,7 @@ The first number controls category order; the text is the category label; the fi
 | Save space | Off | Manual mode: with 2+ columns, assigns each category to the column with the lowest estimated height (header plus app count). Category order across columns can change. |
 | Automatic category columns | Off | Fits category columns to the widget's width as you resize it, with up to 6 columns. Keeps categories together and uses browser-balanced flow instead of manual placement. |
 | Spread apps across | Off | Lays out each category's apps side by side, as many per row as the width allows (about 150px each). Category titles are left-aligned and long names wrap. Works best with Category columns at 1 and Automatic category columns off. |
+| Apps per row | Auto | Only used when Spread apps across is on. Auto fits as many as the width allows and wraps long names. 2 to 6 gives that many equal cards per row, sized and spaced like the same number of Category columns, with names kept to one line. Apps fill left to right, then the next row. |
 
 Automatic category columns is opt-in, so existing layouts stay the same. It aims for about 200px per column, but a narrow widget can use a narrower single column. Categories read down each column, then across. This is not masonry; a large category can leave whitespace. Turn Auto off to use manual Category columns and Save space again.
 
@@ -147,7 +148,7 @@ GitHub is the source history and feedback channel; Workshop remains the installa
 
 The category columns and save-space layout in revision 18, the native tile styling and hover hook in revision 19, and the automatic layout in revision 20 came from [@Lefky](https://github.com/Lefky)'s suggestions in [#1](https://github.com/Clarkar00/homarr-categorized-app-list/issues/1).
 
-Custom categories and Spread apps across in revision 24 came from [@PureLoneWolf](https://github.com/PureLoneWolf)'s suggestions on the [Workshop page](https://homarr.dev/workshop/8y1z2nta8mutdx8).
+Custom categories and Spread apps across in revision 24, and Apps per row in revision 25, came from [@PureLoneWolf](https://github.com/PureLoneWolf)'s suggestions on the [Workshop page](https://homarr.dev/workshop/8y1z2nta8mutdx8).
 
 ## Feedback and license
 
