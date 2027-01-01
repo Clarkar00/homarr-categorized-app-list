@@ -64,6 +64,7 @@ The first number controls category order; the text is the category label; the fi
 | --- | --- | --- |
 | Categories to show | All categories | Select a range, odd categories, or even categories. Use multiple widget instances to split the list into columns. |
 | Custom categories | Empty | Type the category numbers to show, e.g. `2` or `1,4,7-9`. Overrides Categories to show. Commas, spaces and semicolons all work as separators. Blank or unrecognized text uses the dropdown. |
+| Show status dots | On | Turn off for a plain app list: no dots on any app, and no HTTP checks. |
 | HTTP check for apps without a container | On | Uses Homarr's ping URL, or the app link, for apps without a matching container. |
 | Show apps without a category | Off | Adds untagged apps to an Other group. Other ignores the category filter, so enable it in only one instance when splitting columns. |
 | Container name overrides | Empty | Comma-separated `app=container` pairs, e.g. `immich=immich-server`. Matching ignores case, spaces, and punctuation. |
@@ -72,7 +73,7 @@ The first number controls category order; the text is the category label; the fi
 | Save space | Off | Manual mode: with 2+ columns, assigns each category to the column with the lowest estimated height (header plus app count). Category order across columns can change. |
 | Automatic category columns | Off | Fits category columns to the widget's width as you resize it, with up to 6 columns. Keeps categories together and uses browser-balanced flow instead of manual placement. |
 | Spread apps across | Off | Lays out each category's apps side by side, as many per row as the width allows (about 150px each). Category titles are left-aligned and long names wrap. Works best with Category columns at 1 and Automatic category columns off. |
-| Apps per row | Auto | Only used when Spread apps across is on. Auto fits as many as the width allows and wraps long names. 2 to 6 gives that many equal cards per row, sized and spaced like the same number of Category columns, with names kept to one line. Apps fill left to right, then the next row. |
+| Apps per row (across) | Auto | How many apps go side by side when Spread apps across is on. For 6 across, pick 6; Category columns doesn't change this. Auto fits as many as the width allows and wraps long names. 2 to 6 gives equal cards, sized and spaced like the same number of Category columns, with names kept to one line. Apps fill left to right, then the next row. |
 
 Automatic category columns is opt-in, so existing layouts stay the same. It aims for about 200px per column, but a narrow widget can use a narrower single column. Categories read down each column, then across. This is not masonry; a large category can leave whitespace. Turn Auto off to use manual Category columns and Save space again.
 
@@ -93,6 +94,8 @@ An update also replaces any choices you added to Categories to show yourself. Us
 | HTTP | 502–504 or an invalid/missing status code in a returned result | Red |
 | HTTP | Other 4xx or 5xx | Orange |
 | HTTP | Checking | Gray |
+
+To hide every dot, turn off **Show status dots**.
 
 Hover a dot for details. HTTP green means reachable, not necessarily healthy or authenticated; a running container is not proof that its application is healthy.
 
@@ -118,6 +121,7 @@ The tiles already have a short transition, so this animates smoothly.
 - Loads the app list from `/api/apps` and Docker state from `/api/trpc/docker.getContainers`.
 - HTTP fallback uses Homarr's internal `widget.app.ping` procedure in one variable-length batch, cached for 60 seconds. Homarr's native app ping uses HEAD, so a service that rejects HEAD may show an error even when its page opens.
 - At most **24 unmatched apps per widget instance** receive HTTP checks; additional unmatched apps have no HTTP dot, and a note under the list says how many were not checked. Disabling fallback leaves unmatched apps without dots.
+- With Show status dots off, no HTTP checks run. The Docker list is still requested, because a widget option can't stop it, but it isn't used and the list doesn't wait for it.
 - If Docker status fails, a note is shown and HTTP fallback may check unmatched apps, subject to the same cap.
 - Caching is not the board refresh interval. Multiple widget instances can increase request volume.
 - Requests run through Homarr; this manifest contains no external telemetry endpoint.

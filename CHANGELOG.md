@@ -1,5 +1,12 @@
 # Changelog
 
+## Workshop revision 26
+
+- New **Show status dots** option. Turn it off for a plain app list with no dots and no HTTP checks. The "Docker status unavailable" note is hidden too. On by default.
+- Renamed **Apps per row** to **Apps per row (across)** and made its help text clearer. It works the same as before.
+- Existing layouts look the same, and the number of apps the widget can handle with dots on is unchanged.
+- After updating, a tile you already have may show "Error - Check logs" while you're editing the board. Open that tile's settings and save once to clear it. The normal board is not affected.
+
 ## Workshop revision 25
 
 - New **Apps per row** option for Spread apps across. Auto works like revision 24. Pick 2 to 6 for that many equal cards per row, the same size and spacing as that many category columns, with names kept to one line and the category title at the top left.
